@@ -4,7 +4,7 @@ const axios = require('axios');
 const Attendance = require('../model/Attendance');
 const MonthlySummary = require("../model/recodattendance");
 const Holiday = require("../model/holidays"); // 👈 Add this
-
+const checkSubscription = require("./checkSubscription");
 require('dotenv').config();
 
 function convertTo24Hour(timeStr) {
@@ -60,7 +60,7 @@ async function updateMonthlySummary(empId, dateStr, status) {
 }
 
 
-router.post('/mark', async (req, res) => {
+router.post('/mark',checkSubscription, async (req, res) => {
     const { empId, name, type, location, photo } = req.body;
 
     if (!empId || !name || !type || !location) {
